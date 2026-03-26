@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسابي | معلومات برو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="profile-page">
+    <nav class="navbar">
+        <div class="logo">معلومات<span>برو</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><button id="dark-mode-toggle" class="uiverse-btn-outline" style="padding: 0.3rem 1rem; border-radius: 20px;">🌙 مظلم</button></li>
+        </ul>
+        <button class="uiverse-btn-outline" onclick="logout()">تسجيل الخروج</button>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-glass">
+            <div class="profile-header">
+                <img id="profile-img" src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="الصورة الشخصية" class="profile-avatar">
+                <div class="profile-info">
+                    <h1 id="user-name">محمد أحمد</h1>
+                    <p id="user-email">mohammed@example.com</p>
+                    <span class="badge">عضو متعلم</span>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <h3>المعلومات المقروءة</h3>
+                    <p class="stat-num" id="read-count">0 / 400</p>
+                </div>
+                <div class="stat-card" style="cursor: pointer; position: relative;" onclick="window.location.href='favorites.html'" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='var(--primary-main)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--glass-border)'">
+                    <h3 style="color: var(--primary-main);">المقالات المحفوظة ❤️</h3>
+                    <p class="stat-num" id="fav-count" style="margin-bottom: 0.5rem;">0</p>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">عرض المفضلة &larr;</span>
+                </div>
+                <div class="stat-card">
+                    <h3>التفاعل</h3>
+                    <p class="stat-num">نشط</p>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button class="uiverse-btn-primary full-width-btn" style="width: auto; margin-left: 1rem;" onclick="toggleEdit()">
+                    تعديل الملف الشخصي
+                </button>
+            </div>
+
+            <!-- Edit Form -->
+            <div id="edit-form" style="display: none; margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-main);">بإمكانك تعديل بياناتك والصورة الشخصية</h3>
+                <input type="text" id="edit-name" class="uiverse-input" style="margin-bottom: 1rem; width: 100%; box-sizing: border-box;" placeholder="الاسم الكامل">
+                <input type="email" id="edit-email" class="uiverse-input" style="margin-bottom: 1rem; width: 100%; box-sizing: border-box;" placeholder="البريد الإلكتروني">
+                
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">اختر صورة من الكمبيوتر:</label>
+                <input type="file" id="edit-file" accept="image/*" class="uiverse-input" style="margin-bottom: 1rem; width: 100%; box-sizing: border-box; padding: 0.8rem; background: var(--surface); cursor: pointer;">
+                
+                <button class="uiverse-btn-outline" style="width: 100%; border-color: var(--primary-main); padding: 0.8rem; border-radius: 10px;" onclick="saveProfile()">حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Local Profile Setup
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'login.html'; // Protect route
+            }
+            loadProfileData();
+            
+            // Generate realistic read count
+            let readFacts = JSON.parse(localStorage.getItem('readFactsIds') || '[]');
+            document.getElementById('read-count').innerText = `${readFacts.length} / 400`;
+            
+            // Generate favorite count
+            let favFacts = JSON.parse(localStorage.getItem('favFactsIds') || '[]');
+            document.getElementById('fav-count').innerText = `${favFacts.length}`;
+        });
+
+        function loadProfileData() {
+            const name = localStorage.getItem('userName') || 'محمد أحمد';
+            const email = localStorage.getItem('userEmail') || 'mohammed@example.com';
+            const img = localStorage.getItem('userAvatar') || 'https://i.pravatar.cc/150?u=a042581f4e29026704d';
+            
+            document.getElementById('user-name').innerText = name;
+            document.getElementById('user-email').innerText = email;
+            document.getElementById('profile-img').src = img;
+            
+            document.getElementById('edit-name').value = name;
+            document.getElementById('edit-email').value = email;
+            // File inputs cannot be programmatically set for security reasons
+        }
+
+        function toggleEdit() {
+            const form = document.getElementById('edit-form');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function saveProfile() {
+            const newName = document.getElementById('edit-name').value;
+            const newEmail = document.getElementById('edit-email').value;
+            const fileInput = document.getElementById('edit-file');
+            
+            if(newName) localStorage.setItem('userName', newName);
+            if(newEmail) localStorage.setItem('userEmail', newEmail);
+            
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    localStorage.setItem('userAvatar', e.target.result);
+                    // Update immediately
+                    document.getElementById('profile-img').src = e.target.result;
+                    loadProfileData();
+                    toggleEdit();
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                loadProfileData();
+                toggleEdit(); // hide it afterwards
+            }
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد أنك تريد تسجيل الخروج؟')) {
+                localStorage.removeItem('isLoggedIn');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

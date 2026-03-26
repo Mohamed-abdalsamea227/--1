@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات برو | InfoWeb</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">معلومات<span><br>برو</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+            <li><button id="dark-mode-toggle" class="uiverse-btn-outline" style="padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.9rem;">🌙 مظلم</button></li>
+        </ul>
+        <button id="auth-btn" class="uiverse-btn-outline" onclick="window.location.href='login.html'">تسجيل الدخول</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>اكتشف عالمًا من <span>المعرفة</span></h1>
+            <p>منصتك الشاملة لكل ما هو جديد ومفيد في عالم التكنولوجيا والعلوم بأسلوب عصري ومريح.</p>
+            
+            <!-- Uiverse Style Button -->
+            <button class="uiverse-btn-primary" onclick="window.location.href='#facts-container'">
+                <span>ابدأ الآن</span>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z" fill="currentColor"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="hero-image">
+            <div class="glass-shape shape-1"></div>
+            <div class="glass-shape shape-2"></div>
+            <div class="glass-shape shape-3"></div>
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Technology" class="floating-img">
+        </div>
+    </header>
+
+    <!-- Content Cards (Uiverse Style) -->
+    <section id="features" class="features-section">
+        <div class="section-title">
+            <h2>لماذا تختارنا؟</h2>
+        </div>
+        <div class="cards-grid">
+            
+            <!-- Card 1 -->
+            <div class="uiverse-card">
+                <div class="card-content">
+                    <div class="card-icon">🚀</div>
+                    <h3>سرعة لا مثيل لها</h3>
+                    <p>تصفح المعلومات والمقالات بسرعة فائقة مع واجهتنا المحسنة.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="uiverse-card">
+                <div class="card-content">
+                    <div class="card-icon">💎</div>
+                    <h3>تصميم أنيق</h3>
+                    <p>تجربة مستخدم بصرية رائعة بألوان زاهية وتأثيرات عصرية جذابة.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="uiverse-card">
+                <div class="card-content">
+                    <div class="card-icon">🛡️</div>
+                    <h3>معلومات موثوقة</h3>
+                    <p>مصادرنا مدققة بعناية لضمان حصولك على المحتوى الأكثر دقة.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Newsletter (Uiverse Input) -->
+    <section id="contact" class="newsletter-section">
+        <div class="newsletter-box">
+            <h2>اشترك ليصلك كل جديد</h2>
+            <p>انضم إلى آلاف المشتركين واحصل على النشرة البريدية الأسبوعية.</p>
+
+            <form class="uiverse-input-group">
+                <input type="email" class="uiverse-input" required autocomplete="off">
+                <label class="uiverse-label">بريدك الإلكتروني</label>
+                <button type="submit" class="uiverse-submit-btn">اشتراك</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 400 Facts Section -->
+    <section id="facts-container" class="facts-section">
+        <div class="section-title">
+            <h2>2,000,000 معلومة مدهشة 💡</h2>
+            <p>استكشف أكبر قاعدة بيانات للمعلومات في العالم بأسلوب عصري</p>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="search-input" class="search-input" placeholder="ابحث في مليونين معلومة...">
+            <button class="uiverse-btn-primary" style="padding: 0.5rem 1.5rem; border-radius: 50px;" id="search-btn">بحث</button>
+        </div>
+        
+        <div class="facts-scroller">
+            <ul id="facts-list" class="facts-list">
+                <!-- Facts will be populated here by JavaScript -->
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 معلومات برو. تم التصميم بحب.</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top-btn" title="العودة للأعلى">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Scripts -->
+    <script src="facts.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

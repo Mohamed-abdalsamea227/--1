@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفضلتي | معلومات برو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="profile-page">
+    <nav class="navbar">
+        <div class="logo">معلومات<span>برو</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="profile.html">حسابي</a></li>
+            <li><button id="dark-mode-toggle" class="uiverse-btn-outline" style="padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.9rem;">🌙 مظلم</button></li>
+        </ul>
+        <button class="uiverse-btn-outline" onclick="logout()">تسجيل الخروج</button>
+    </nav>
+
+    <div style="max-width: 1200px; margin: 4rem auto; padding: 0 5%;">
+        <div class="section-title" style="text-align: right; margin-bottom: 3rem;">
+            <h1 style="color: var(--primary-main); font-size: 2.5rem; margin-bottom: 0.5rem;">مفضلتي ❤️</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">استعرض جميع المعلومات التي احتفظت بها في قائمتك المفضلة.</p>
+        </div>
+
+        <div id="no-favs-msg" style="text-align: center; padding: 5rem 0; display: none;">
+            <div style="font-size: 5rem; margin-bottom: 1rem; opacity: 0.5;">📭</div>
+            <h2 style="color: var(--text-muted);">لم تقم بإضافة أي معلومات للمفضلة بعد!</h2>
+            <button onclick="window.location.href='index.html'" class="uiverse-btn-primary" style="margin-top: 2rem;">تصفح واكتشف 400 معلومة مدهشة</button>
+        </div>
+
+        <ul id="fav-facts-list" class="facts-list">
+            <!-- Interactively loaded via JS -->
+        </ul>
+    </div>
+
+    <!-- Scripts -->
+    <script src="facts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dark Mode Init
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                if (darkModeToggle) darkModeToggle.innerText = '☀️ مضيء';
+            }
+            if (darkModeToggle) {
+                darkModeToggle.addEventListener('click', () => {
+                    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                        document.documentElement.removeAttribute('data-theme');
+                        localStorage.setItem('theme', 'light');
+                        darkModeToggle.innerText = '🌙 مظلم';
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                        darkModeToggle.innerText = '☀️ مضيء';
+                    }
+                });
+            }
+
+            // Load Favorites Data
+            const favIds = JSON.parse(localStorage.getItem('favFactsIds') || '[]');
+            const listObj = document.getElementById('fav-facts-list');
+            const emptyMsg = document.getElementById('no-favs-msg');
+
+            if(favIds.length === 0) {
+                emptyMsg.style.display = 'block';
+            } else {
+                favIds.forEach(id => {
+                    const fact = facts[id];
+                    if(!fact) return;
+
+                    const li = document.createElement('li');
+                    li.className = 'fact-item';
+                    
+                    li.innerHTML = `
+                        <div>
+                            <div class="fact-header">
+                                <span class="fact-number">#${id + 1}</span>
+                                <span class="fact-badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">❤️ في المفضلة</span>
+                            </div>
+                            <div class="fact-body">
+                                <p>${fact}</p>
+                            </div>
+                        </div>
+                        <div class="fact-actions">
+                            <button class="action-btn download-btn" title="تنزيل المعلومة">⬇️</button>
+                            <button class="action-btn remove-fav-btn" title="إزالة من المفضلة" style="color: #ef4444; border-color: #ef4444; background: rgba(239, 68, 68, 0.1);">❌</button>
+                        </div>
+                    `;
+
+                    // Remove logic
+                    const removeBtn = li.querySelector('.remove-fav-btn');
+                    removeBtn.addEventListener('click', () => {
+                        let currentFavs = JSON.parse(localStorage.getItem('favFactsIds') || '[]');
+                        currentFavs = currentFavs.filter(favId => favId !== id);
+                        localStorage.setItem('favFactsIds', JSON.stringify(currentFavs));
+                        
+                        li.style.transform = 'scale(0.8)';
+                        li.style.opacity = '0';
+                        setTimeout(() => {
+                            li.remove();
+                            if(currentFavs.length === 0) emptyMsg.style.display = 'block';
+                        }, 300);
+                    });
+
+                    // Download logic
+                    const downloadBtn = li.querySelector('.download-btn');
+                    downloadBtn.addEventListener('click',() => {
+                        const blob = new Blob([`معلومة رقم ${id + 1}:\n\n${fact}\n\n-- معلومات برو --`], { type: 'text/plain;charset=utf-8' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `معلومة_${id + 1}.txt`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    });
+
+                    listObj.appendChild(li);
+                });
+            }
+        });
+
+        function logout() {
+            if (confirm('هل أنت متأكد أنك تريد تسجيل الخروج؟')) {
+                localStorage.removeItem('isLoggedIn');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

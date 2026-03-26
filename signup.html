@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب | معلومات برو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-page-wrapper">
+        <a href="index.html" class="back-link">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            العودة للرئيسية
+        </a>
+        
+        <div class="uiverse-login-card">
+            <div class="login-header">
+                <h2>انضم إلينا</h2>
+                <p>قم بإنشاء حساب للوصول لجميع المميزات</p>
+            </div>
+            
+            <form id="signup-form">
+                <div class="uiverse-input-group login-input-group">
+                    <input type="text" class="uiverse-input" required autocomplete="off" id="signup-name">
+                    <label class="uiverse-label">الاسم الكامل</label>
+                </div>
+
+                <!-- NEW: Optional Image Upload -->
+                <div class="uiverse-input-group login-input-group" style="padding-top: 10px;">
+                    <label class="uiverse-label" style="top: -10px; font-size: 0.8rem; color: var(--primary-main);">صورة الملف الشخصي (اختياري)</label>
+                    <input type="file" id="signup-img" accept="image/*" class="uiverse-input" style="padding-top: 25px; height: auto;">
+                </div>
+
+                <div class="uiverse-input-group login-input-group">
+                    <input type="email" class="uiverse-input" required autocomplete="off" id="signup-email">
+                    <label class="uiverse-label">البريد الإلكتروني</label>
+                </div>
+
+                <div class="uiverse-input-group login-input-group">
+                    <input type="tel" class="uiverse-input" autocomplete="off" id="signup-phone">
+                    <label class="uiverse-label">رقم الهاتف (اختياري)</label>
+                </div>
+                
+                <div class="uiverse-input-group login-input-group">
+                    <input type="password" class="uiverse-input" required autocomplete="off" id="signup-password">
+                    <label class="uiverse-label">كلمة المرور</label>
+                </div>
+                
+                <button type="submit" class="uiverse-btn-primary full-width-btn">
+                    <span>إنشاء حساب</span>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p>لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
